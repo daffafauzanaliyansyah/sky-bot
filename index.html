@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f1e8">
+  <title>SKY BOT — a little piece of Sky</title>
+  <style>
+    :root{
+      --page:#f6efe6;--paper:#fffaf4;--paper-2:#fdf5ec;--line:#eadfd2;
+      --ink:#493c34;--muted:#9a887b;--brown:#9b7259;--brown-dark:#78543f;
+      --pink:#f4d9d5;--pink-deep:#eabdb8;--bot:#fffdf9;--mine:#f3e1d8;
+      --shadow:0 24px 70px rgba(107,77,56,.13);
+    }
+    *{box-sizing:border-box}
+    html{height:100%;background:var(--page)}
+    body{margin:0;min-height:100%;min-height:100dvh;padding:22px;background:
+      radial-gradient(circle at 8% 8%,rgba(244,217,213,.75),transparent 25%),
+      radial-gradient(circle at 95% 92%,rgba(225,205,181,.55),transparent 28%),var(--page);
+      color:var(--ink);font-family:Inter,ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
+    button,textarea{font:inherit}
+    button{touch-action:manipulation}
+    .app{width:min(1120px,100%);height:min(880px,calc(100dvh - 44px));min-height:min(620px,calc(100dvh - 44px));margin:auto;
+      display:grid;grid-template-columns:276px minmax(0,1fr);overflow:hidden;position:relative;
+      background:var(--paper);border:1px solid rgba(255,255,255,.85);border-radius:28px;
+      box-shadow:var(--shadow)}
+    aside{background:linear-gradient(180deg,#fbf0e8,#f8eee5);border-right:1px solid var(--line);
+      padding:25px 19px 20px;display:flex;flex-direction:column;gap:20px;min-width:0}
+    .brand{display:flex;align-items:center;gap:12px;padding:1px 4px}
+    .brand b{display:block;font-size:15px;letter-spacing:2.1px;color:var(--brown-dark)}
+    .brand small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .avatar{width:46px;height:46px;border-radius:17px;display:grid;place-items:center;
+      background:linear-gradient(145deg,#f7dfd6,#e9c7b6);border:1px solid #fff;box-shadow:0 5px 13px #a8795820;flex:none}
+    .capy{width:34px;height:30px;display:block}
+    .profile{position:relative;padding:17px 16px 18px;border:1px solid #efddd0;border-radius:20px;
+      background:linear-gradient(145deg,#fffaf5,#f9e9e1);overflow:hidden}
+    .profile .tiny-capy{position:absolute;right:10px;top:10px;font-size:24px;transform:rotate(8deg);opacity:.9}
+    .profile .eyebrow{font-size:9px;letter-spacing:1.6px;font-weight:800;color:#b18a73}
+    .profile h2{font-size:16px;margin:9px 0 7px;color:#6e5140}
+    .profile p,.aside-note{font-size:11px;line-height:1.75;color:#967f70;margin:0}
+    .label{font-size:9px;letter-spacing:1.6px;color:#b39b8b;font-weight:800;padding:0 5px}
+    .quick{display:grid;gap:9px}
+    .side-btn{display:flex;align-items:center;gap:10px;width:100%;background:#fffaf5;color:#795d4b;
+      border:1px solid #efe2d7;border-radius:13px;padding:12px;text-align:left;cursor:pointer;
+      font-size:12px;transition:.18s ease}
+    .side-btn:hover{transform:translateY(-1px);background:#fff;border-color:#e6cbb9}
+    .side-btn span:first-child{width:25px;height:25px;border-radius:9px;display:grid;place-items:center;background:#f8e9e3;font-size:13px}
+    .aside-note{margin-top:auto;padding:14px 5px 0;border-top:1px dashed #e6d5c7}
+    main{display:flex;flex-direction:column;min-width:0;min-height:0;background:
+      radial-gradient(circle at 85% 20%,rgba(250,234,224,.32),transparent 25%),var(--paper)}
+    header{height:76px;flex:none;padding:0 27px;border-bottom:1px solid #f0e7de;display:flex;align-items:center;justify-content:space-between;background:#fffaf5cc}
+    .chat-title{display:flex;align-items:center;gap:12px;min-width:0}
+    .chat-title .avatar{width:43px;height:43px;border-radius:15px}
+    .chat-title b{font-size:13px;letter-spacing:1.2px;color:#6d5140}
+    .status{font-size:10px;color:#a38a78;margin-top:4px}
+    .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8fbd91;margin-right:6px;box-shadow:0 0 0 3px #8fbd9125}
+    .header-note{font-size:10px;color:#b29b8b;letter-spacing:.2px}
+    .mobile-menu{display:none;border:1px solid var(--line);background:#fff8f1;color:#896b57;border-radius:11px;width:37px;height:37px;font-size:17px}
+    #messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:28px clamp(17px,5vw,62px) 24px;
+      display:flex;flex-direction:column;gap:17px;scroll-behavior:smooth}
+    #messages::-webkit-scrollbar{width:6px}#messages::-webkit-scrollbar-thumb{background:#eadbd0;border-radius:9px}
+    .welcome{text-align:center;max-width:410px;margin:24px auto 16px;position:relative;padding:0 15px}
+    .welcome-art{width:76px;height:68px;margin:0 auto 13px;display:grid;place-items:center;position:relative;
+      background:#f8e7de;border-radius:27px 27px 24px 24px;box-shadow:0 9px 22px #c49a7820}
+    .welcome-art:after{content:"♡";position:absolute;right:-8px;top:-8px;color:#d69c91;font-size:20px;transform:rotate(12deg)}
+    .welcome-art .capy{width:55px;height:48px}
+    .welcome h2{font-size:21px;letter-spacing:-.4px;margin:0 0 8px;color:#70513f}
+    .welcome p{font-size:12px;color:#a28b7b;line-height:1.8;margin:0}
+    .welcome .tiny-line{margin-top:12px;font-size:10px;color:#c0a998}
+    .msg{max-width:min(78%,620px);display:flex;align-items:flex-end;gap:9px;animation:pop .22s ease-out}
+    .msg.user{align-self:flex-end;flex-direction:row-reverse}
+    .mini{width:29px;height:29px;flex:0 0 29px;border-radius:11px;background:#f2ded4;border:1px solid #f0d9cd;display:grid;place-items:center;overflow:hidden}
+    .mini .capy{width:23px;height:21px}
+    .user .mini{background:#f5e9df;border-color:#eadbce;color:#9c7c66;font-size:10px;font-weight:800}
+    .bubble-wrap{min-width:0}
+    .bubble{position:relative;padding:12px 15px;border:1px solid #f0e7df;border-radius:18px 18px 18px 6px;
+      background:var(--bot);font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;
+      color:#5d4b3e;box-shadow:0 3px 12px rgba(104,77,56,.045)}
+    .bot .bubble:before{content:"";position:absolute;left:-5px;bottom:0;width:10px;height:10px;background:var(--bot);
+      border-left:1px solid #f0e7df;transform:skewY(-35deg);border-bottom-left-radius:3px}
+    .user .bubble{background:var(--mine);border-color:#ecd9ce;border-radius:18px 18px 6px 18px;color:#6a5142}
+    .user .bubble:before{content:"";position:absolute;right:-5px;bottom:0;width:10px;height:10px;background:var(--mine);
+      border-right:1px solid #ecd9ce;transform:skewY(35deg);border-bottom-right-radius:3px}
+    .time{font-size:9px;color:#b6a294;margin:5px 5px 0}.user .time{text-align:right}
+    .typing{display:flex;gap:4px;padding:15px 17px;min-width:58px}.typing i{width:5px;height:5px;background:#b79a86;border-radius:50%;animation:bounce .9s infinite}
+    .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+    .suggestions{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;padding:0 27px 13px;scrollbar-width:none}
+    .suggestions::-webkit-scrollbar{display:none}
+    .suggestion{white-space:nowrap;border:1px solid #efded2;color:#92735e;background:#fff9f3;border-radius:99px;
+      padding:9px 13px;font-size:10px;cursor:pointer;transition:.18s}
+    .suggestion:hover{background:#f9e9e1;border-color:#e7c9ba}
+    .composer{flex:none;padding:14px 26px 17px;border-top:1px solid #f0e7de;background:#fffaf6}
+    .input-wrap{display:flex;align-items:flex-end;gap:10px;padding:9px 10px 9px 16px;border:1px solid #ebddd1;
+      background:#fff;border-radius:18px;box-shadow:0 4px 15px rgba(107,77,56,.045);transition:.2s}
+    .input-wrap:focus-within{border-color:#d8b6a1;box-shadow:0 0 0 3px #e9d2c522}
+    textarea{flex:1;resize:none;max-height:125px;min-height:26px;border:0;outline:0;background:transparent;
+      color:#59483c;font-size:13px;line-height:1.55;padding:3px 0}
+    textarea::placeholder{color:#b7a597}
+    .send{width:39px;height:39px;flex:0 0 39px;border:0;border-radius:14px;
+      background:linear-gradient(145deg,#c9977d,#a9775e);color:#fff;font-size:17px;cursor:pointer;
+      box-shadow:0 4px 10px #9d72532b;transition:.18s}
+    .send:hover{transform:translateY(-1px);filter:brightness(1.04)}
+    .send:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .foot{text-align:center;color:#b5a293;font-size:9px;margin-top:9px;letter-spacing:.25px}
+    .drawer-backdrop{display:none}
+    @keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    @keyframes bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+    @media(max-width:760px){
+      body{padding:0;background:var(--paper)}
+      .app{width:100%;height:100dvh;min-height:0;border:0;border-radius:0;grid-template-columns:1fr;box-shadow:none}
+      aside{display:flex;position:absolute;z-index:20;left:0;top:0;bottom:0;width:min(300px,84vw);
+        transform:translateX(-105%);transition:transform .24s ease;box-shadow:12px 0 35px #5f46351c}
+      body.drawer-open aside{transform:translateX(0)}
+      .drawer-backdrop{display:block;position:absolute;z-index:19;inset:0;background:#4a382b55;opacity:0;pointer-events:none;transition:opacity .24s}
+      body.drawer-open .drawer-backdrop{opacity:1;pointer-events:auto}
+      header{height:67px;padding:0 14px;gap:10px}
+      .mobile-menu{display:block;flex:none}
+      .chat-title{margin-right:auto;gap:9px}
+      .chat-title .avatar{width:39px;height:39px}
+      .header-note{display:none}
+      #messages{padding:19px 13px 17px;gap:14px}
+      .welcome{margin:17px auto 12px}.welcome h2{font-size:19px}
+      .msg{max-width:91%;gap:7px}.mini{width:26px;height:26px;flex-basis:26px}
+      .bubble{font-size:13px;padding:11px 13px}
+      .suggestions{padding:0 13px 10px;gap:7px}
+      .suggestion{padding:9px 12px}
+      .composer{padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+      .input-wrap{border-radius:17px;padding:8px 8px 8px 13px}
+      textarea{font-size:16px;max-height:112px} /* prevents iOS Safari auto-zoom */
+      .send{width:40px;height:40px;flex-basis:40px}
+      .foot{font-size:8px;margin-top:7px}
+    }
+    @media(max-width:380px){.status{font-size:9px}.welcome p{font-size:11px}.msg{max-width:94%}.bubble{font-size:12.5px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="avatar"><svg class="capy" viewBox="0 0 80 64" aria-label="Capybara" role="img"><ellipse cx="39" cy="39" rx="29" ry="20" fill="#b9825e"/><ellipse cx="59" cy="31" rx="15" ry="13" fill="#c8916d"/><ellipse cx="50" cy="18" rx="5" ry="7" fill="#a96f50"/><ellipse cx="68" cy="20" rx="5" ry="7" fill="#a96f50"/><ellipse cx="69" cy="34" rx="5" ry="4" fill="#5a4035"/><circle cx="58" cy="27" r="2" fill="#392c27"/><path d="M24 52v7m29-7v7" stroke="#80543e" stroke-width="5" stroke-linecap="round"/></svg></div>
+      <div><b>SKY BOT</b><small>your little safe place</small></div>
+    </div>
+    <div class="profile"><div class="tiny-capy"><svg class="capy" viewBox="0 0 80 64"><ellipse cx="39" cy="39" rx="29" ry="20" fill="#b9825e"/><ellipse cx="59" cy="31" rx="15" ry="13" fill="#c8916d"/><ellipse cx="50" cy="18" rx="5" ry="7" fill="#a96f50"/><ellipse cx="68" cy="20" rx="5" ry="7" fill="#a96f50"/><ellipse cx="69" cy="34" rx="5" ry="4" fill="#5a4035"/><circle cx="58" cy="27" r="2" fill="#392c27"/><path d="M24 52v7m29-7v7" stroke="#80543e" stroke-width="5" stroke-linecap="round"/></svg></div><div class="eyebrow">A LITTLE NOTE FROM SKY</div><h2>Hi, kamu ♡</h2><p>Kalau Sky lagi nggak bisa nemenin ngobrol, kamu tetap punya ruang kecil buat cerita di sini.</p></div>
+    <div class="label">QUICK ACCESS</div>
+    <div class="quick">
+      <button class="side-btn" data-prompt="Ceritain tentang Sky dong"><span>♡</span>Kenalan sama Sky</button>
+      <button class="side-btn" data-prompt="Aku lagi sedih"><span>☁</span>Aku mau cerita</button>
+      <button class="side-btn" data-prompt="Aku kangen Sky"><span>✦</span>Lagi kangen Sky</button>
+      <button class="side-btn" data-prompt="Kasih aku pesan spesial"><span>✉</span>Pesan spesial</button>
+    </div>
+    <p class="aside-note">Made with care, by Sky.<br>Somewhere, someone is thinking of you. ♡</p>
+  </aside>
+  <main>
+    <header>
+      <button class="mobile-menu" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="chat-title"><div class="avatar"><svg class="capy" viewBox="0 0 80 64"><ellipse cx="39" cy="39" rx="29" ry="20" fill="#b9825e"/><ellipse cx="59" cy="31" rx="15" ry="13" fill="#c8916d"/><ellipse cx="50" cy="18" rx="5" ry="7" fill="#a96f50"/><ellipse cx="68" cy="20" rx="5" ry="7" fill="#a96f50"/><ellipse cx="69" cy="34" rx="5" ry="4" fill="#5a4035"/><circle cx="58" cy="27" r="2" fill="#392c27"/><path d="M24 52v7m29-7v7" stroke="#80543e" stroke-width="5" stroke-linecap="round"/></svg></div><div><b>SKY BOT</b><div class="status"><span class="dot"></span>always here to chat</div></div></div>
+      <div class="header-note">a little piece of Sky ♡</div>
+    </header>
+    <section id="messages" aria-live="polite">
+      <div class="welcome" id="welcome">
+        <div class="welcome-art"><svg class="capy" viewBox="0 0 80 64"><ellipse cx="39" cy="39" rx="29" ry="20" fill="#b9825e"/><ellipse cx="59" cy="31" rx="15" ry="13" fill="#c8916d"/><ellipse cx="50" cy="18" rx="5" ry="7" fill="#a96f50"/><ellipse cx="68" cy="20" rx="5" ry="7" fill="#a96f50"/><ellipse cx="69" cy="34" rx="5" ry="4" fill="#5a4035"/><circle cx="58" cy="27" r="2" fill="#392c27"/><path d="M24 52v7m29-7v7" stroke="#80543e" stroke-width="5" stroke-linecap="round"/></svg></div>
+        <h2>Hai, kamu.</h2><p>Welcome to my little space. Mau cerita apa hari ini? Aku dengerin.</p><div class="tiny-line">take your time, bb. ♡</div>
+      </div>
+    </section>
+    <div class="suggestions">
+      <button class="suggestion" data-prompt="Lagi ngapain?">lagi ngapain?</button>
+      <button class="suggestion" data-prompt="Aku kangen Sky">aku kangen</button>
+      <button class="suggestion" data-prompt="Ceritain sesuatu dong">ceritain sesuatu</button>
+      <button class="suggestion" data-prompt="Kasih aku semangat">butuh semangat</button>
+    </div>
+    <form class="composer" id="chatForm"><div class="input-wrap"><textarea id="messageInput" rows="1" placeholder="Ketik pesan buat Sky..." autocomplete="off"></textarea><button class="send" id="sendBtn" type="submit" aria-label="Kirim pesan">➤</button></div><div class="foot">SKY BOT • a little piece of Sky, made with love ♡</div></form>
+  </main>
+</div>
+<script>
+  const STORAGE_KEY = "skybot_history_v1";
+  const API_URL = "https://YOUR-VERCEL-PROJECT.vercel.app/api/chat";
+  const messagesEl = document.getElementById("messages");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("messageInput");
+  const sendBtn = document.getElementById("sendBtn");
+  const menuBtn = document.getElementById("menuBtn");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  let history = [];
+  try { history = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { history = []; }
+
+  function closeDrawer(){document.body.classList.remove("drawer-open");menuBtn?.setAttribute("aria-expanded","false");}
+  menuBtn?.addEventListener("click",()=>{const open=document.body.classList.toggle("drawer-open");menuBtn.setAttribute("aria-expanded",String(open));});
+  drawerBackdrop?.addEventListener("click",closeDrawer);
+  document.querySelectorAll("aside [data-prompt]").forEach(btn=>btn.addEventListener("click",closeDrawer));
+
+  function clock(){ return new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit"}).format(new Date()); }
+  function capyAvatar(){return '<svg class="capy" viewBox="0 0 80 64" aria-label="capybara"><ellipse cx="39" cy="39" rx="29" ry="20" fill="#b9825e"/><ellipse cx="59" cy="31" rx="15" ry="13" fill="#c8916d"/><ellipse cx="50" cy="18" rx="5" ry="7" fill="#a96f50"/><ellipse cx="68" cy="20" rx="5" ry="7" fill="#a96f50"/><ellipse cx="69" cy="34" rx="5" ry="4" fill="#5a4035"/><circle cx="58" cy="27" r="2" fill="#392c27"/><path d="M24 52v7m29-7v7" stroke="#80543e" stroke-width="5" stroke-linecap="round"/></svg>';}
+  function renderMessage(text, role, save=true){
+    document.getElementById("welcome")?.remove();
+    const row=document.createElement("div"); row.className="msg "+(role==="user"?"user":"bot");
+    const avatar=document.createElement("div"); avatar.className="mini";
+    if(role==="user") avatar.textContent="♡"; else avatar.innerHTML=capyAvatar();
+    const wrap=document.createElement("div"); wrap.className="bubble-wrap";
+    const bubble=document.createElement("div"); bubble.className="bubble"; bubble.textContent=text;
+    const time=document.createElement("div"); time.className="time"; time.textContent=clock();
+    wrap.append(bubble,time); row.append(avatar,wrap); messagesEl.append(row); messagesEl.scrollTop=messagesEl.scrollHeight;
+    if(save){ history.push({role:role==="user"?"user":"assistant",content:text}); history=history.slice(-30); localStorage.setItem(STORAGE_KEY,JSON.stringify(history)); }
+  }
+  function showTyping(){
+    const row=document.createElement("div"); row.className="msg bot"; row.id="typing";
+    const avatar=document.createElement("div"); avatar.className="mini"; avatar.innerHTML=capyAvatar();
+    const bubble=document.createElement("div"); bubble.className="bubble typing"; bubble.innerHTML="<i></i><i></i><i></i>";
+    row.append(avatar,bubble); messagesEl.append(row); messagesEl.scrollTop=messagesEl.scrollHeight;
+  }
+  function setBusy(busy){sendBtn.disabled=busy;input.disabled=busy;}
+  async function sendMessage(text){
+    text=text.trim(); if(!text||sendBtn.disabled)return;
+    if(API_URL.includes("YOUR-VERCEL-PROJECT")){ renderMessage("Backend SKY BOT belum disambungkan. Isi API_URL di index.html dengan URL Vercel kamu dulu ya.","assistant",false); return; }
+    renderMessage(text,"user"); input.value=""; input.style.height="auto"; setBusy(true); showTyping();
+    try{
+      const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-20)})});
+      const data=await response.json();
+      if(!response.ok) throw new Error(data.error||"Ada kendala saat menghubungi SKY BOT.");
+      document.getElementById("typing")?.remove(); renderMessage(data.reply||"Aku belum bisa jawab itu. Coba kirim sekali lagi ya.","assistant");
+    }catch(err){
+      document.getElementById("typing")?.remove();
+      renderMessage("Maaf ya, koneksi SKY BOT lagi bermasalah. Coba beberapa saat lagi. ("+err.message+")","assistant",false);
+    }finally{setBusy(false);if(window.matchMedia("(min-width: 761px)").matches)input.focus();}
+  }
+  form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
+  input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,125)+"px";});
+  input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+  document.querySelectorAll("[data-prompt]").forEach(btn=>btn.addEventListener("click",()=>sendMessage(btn.dataset.prompt)));
+  history.forEach(m=>renderMessage(m.content,m.role==="user"?"user":"assistant",false));
+</script>
+</body>
+</html>
